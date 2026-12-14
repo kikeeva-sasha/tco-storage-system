@@ -2,15 +2,16 @@
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
-from sqlalchemy import select, delete
-from app.api.deps import Actor, Admin, Staff, DB, settings
-from app.schemas import Account, EditAccount, Profile, Credentials, Settings, Event
-from app.models import User, Ticket, Setting, Audit, Scenario, Asset
-from app.core.security import hasher, verify
-from app.core.cache import cache
+from sqlalchemy import delete, select
+
+from app.api.deps import DB, Actor, Admin, Staff, settings
 from app.config import SECURE
+from app.core.cache import cache
+from app.core.security import hasher, verify
+from app.models import Asset, Audit, Scenario, Setting, Ticket, User
+from app.schemas import Account, Credentials, EditAccount, Event, Profile, Settings
 from app.services.audit_service import record
-from app.services.auth_service import issue, create_user, digest
+from app.services.auth_service import create_user, digest, issue
 
 router = APIRouter(tags=["Доступ и администрирование"])
 

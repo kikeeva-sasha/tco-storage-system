@@ -1,9 +1,13 @@
 """Миграция и необязательные демонстрационные данные."""
 
-from alembic import command
+import os
+import subprocess
+import sys
+
 from alembic.config import Config
 from dotenv import load_dotenv
-import os, subprocess, sys
+
+from alembic import command
 
 load_dotenv()
 if __name__ == "__main__":

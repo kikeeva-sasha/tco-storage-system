@@ -2,16 +2,18 @@
 
 import logging
 from pathlib import Path
+
+import plotly
+from cryptography.fernet import InvalidToken
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from cryptography.fernet import InvalidToken
 from sqlalchemy.exc import IntegrityError
 from swagger_ui_bundle import swagger_ui_path
-import plotly
-from app.api.routes import accounts, scenarios, inventory
+
+from app.api.routes import accounts, inventory, scenarios
 
 logging.basicConfig(level=logging.INFO)
 app = FastAPI(title="Стоимость хранения", version="1.0", docs_url=None, redoc_url=None)

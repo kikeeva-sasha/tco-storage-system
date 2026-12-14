@@ -1,14 +1,18 @@
 """Инвентаризация ограниченного каталога и количественная оценка данных."""
 
-from pathlib import Path
-from datetime import datetime, UTC
-from collections import Counter, defaultdict
+import json
+import re
+import zlib
+from collections import Counter
+from datetime import UTC, datetime
 from hashlib import sha256
-import json, re, zlib
+from pathlib import Path
+
 from fastapi import HTTPException
+
 from app.config import ROOT
-from app.models import Asset, now
 from app.core.security import cipher
+from app.models import Asset, now
 from app.schemas import Settings
 
 LIMIT = 32 * 1024**2
@@ -108,7 +112,7 @@ def metrics(rows: list[Asset], rules: Settings) -> tuple[list, dict]:
             or idle < 0
             or m["modified"] > now().isoformat()
             or m["size"] == 0
-            or m["created"] > m["modified"],
+            or not m["name"].strip(),
         )
         items.append(m)
     for m in sorted(items, key=lambda x: (x["modified"], x["id"]), reverse=True):

@@ -1,14 +1,18 @@
 """Повторяемое заполнение учебного стенда."""
 
-import asyncio, os, time
+import asyncio
+import os
+import time
+
 from sqlalchemy import select
-from app.database import Session, engine
-from app.config import ROOT
-from app.models import User, Setting
-from app.services.auth_service import create_user
-from app.api.routes.scenarios import create, add_option, run
+
 from app.api.routes.inventory import import_files
-from app.schemas import Account, Settings, ScenarioIn, OptionIn
+from app.api.routes.scenarios import add_option, create, run
+from app.config import ROOT
+from app.database import Session, engine
+from app.models import Setting, User
+from app.schemas import Account, OptionIn, ScenarioIn, Settings
+from app.services.auth_service import create_user
 
 
 async def seed() -> None:

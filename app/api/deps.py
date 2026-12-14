@@ -1,14 +1,16 @@
 """Проверки полномочий и общая транзакция запроса."""
 
 from typing import Annotated, Callable
+
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.database import database
-from app.models import User, Ticket, Setting, now
-from app.services.auth_service import digest
-from app.schemas import Settings
+
 from app.core.cache import cache
+from app.database import database
+from app.models import Setting, Ticket, User, now
+from app.schemas import Settings
+from app.services.auth_service import digest
 
 DB = Annotated[AsyncSession, Depends(database, scope="function")]
 

@@ -1,15 +1,17 @@
 """Создание учётных записей и отзывных сессий."""
 
+from datetime import timedelta
 from hashlib import sha256
 from secrets import token_urlsafe
-from datetime import timedelta
+
 from fastapi.concurrency import run_in_threadpool
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import delete
-from app.schemas import Account
-from app.models import User, Ticket, now
-from app.core.security import hasher
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.cache import cache
+from app.core.security import hasher
+from app.models import Ticket, User, now
+from app.schemas import Account
 from app.services.audit_service import record
 
 

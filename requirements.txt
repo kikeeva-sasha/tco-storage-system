@@ -1,4 +1,4 @@
-fastapi>=0.116,<1
+fastapi==0.168.0
 uvicorn>=0.35,<1
 SQLAlchemy[asyncio]>=2.0.40,<2.1
 alembic>=1.16,<2

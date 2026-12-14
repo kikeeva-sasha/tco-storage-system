@@ -1,7 +1,9 @@
 """Помесячная оценка TCO в рублях. Все денежные операции выполняются в Decimal."""
 
-from decimal import Decimal as D, ROUND_HALF_UP
-from app.schemas import ScenarioIn, OptionIn, Calculation, Advice, ResultOut
+from decimal import ROUND_HALF_UP
+from decimal import Decimal as D
+
+from app.schemas import Advice, Calculation, OptionIn, ResultOut, ScenarioIn
 
 
 def money(value: D) -> D:

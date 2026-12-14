@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слой · Стоимость хранения</title>
+<link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script><script defer src="/plotly.js"></script>
+</head><body>
+<div id="auth">
+<section class="hero">
+<div class="brand"><img src="/static/logo.svg" alt="">Слой</div>
+<div><div class="over">ЭКОЛОГИЯ ДАННЫХ</div>
+<h1>Сколько стоит<br>хранить данные?</h1>
+<p>Сравните затраты на свой сервер и облако<br>с учётом роста данных и энергопотребления.</p></div>
+<svg viewBox="0 0 560 280" class="art" aria-hidden="true">
+<defs>
+<pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16L32 0 64 16 32 32Z" fill="none" stroke="#487674" stroke-width=".7"/></pattern>
+<linearGradient id="top" x2="1" y2="1"><stop stop-color="#f6fffa"/><stop offset="1" stop-color="#62deb8"/></linearGradient>
+<g id="server" stroke="#123f40" stroke-width="2" stroke-linejoin="round"><path fill="#54cfaf" d="M0 0l100 50v32L0 32Z"/><path fill="#238b80" d="M100 50l96-48v32l-96 48Z"/><path fill="url(#top)" d="M0 0l96-48L196 2l-96 48Z"/><path d="M16 24l42 21" stroke="#114344" stroke-width="6"/><ellipse fill="#efffb2" cx="82" cy="57" rx="4" ry="5"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 60H560V280H0Z"/>
+<path d="M138 183l144 72 147-75M161 159l121 60 136-68" fill="none" stroke="#a9f8cf" stroke-dasharray="6 6" stroke-width="3"/>
+<use href="#server" x="48" y="146"/><use href="#server" x="48" y="106"/><use href="#server" x="48" y="66"/>
+<path fill="#2a9483" d="M294 164l111-56 113 56v15l-113 56-111-56Z"/>
+<path fill="url(#top)" d="M294 164l111-56 113 56-113 56Z"/>
+<path fill="#68cbaa" d="M347 168c-46-22-35-82 5-85 10-78 102-93 126-1 48 10 54 74 7 86Z"/>
+<path fill="url(#top)" d="M355 173c-51-3-53-77-5-81 17-92 103-70 112 9 44-1 57 70 7 72Z"/>
+<path d="M406 152V89m-24 24 24-24 24 24" fill="none" stroke="#126b60" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></section>
+<section class="access"><form id="login">
+<h2 id="welcome">Вход в систему</h2><p id="hint">Войдите, чтобы открыть свои сценарии.</p>
+<label>Логин<input name="username" required minlength="3" maxlength="100" autocomplete="username" placeholder="Введите логин"></label>
+<label>Пароль<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="Минимум 8 символов"></label>
+<button class="primary" id="sign">Войти</button>
+<button type="button" class="link" id="switch">Создать аккаунт</button>
+</form></section></div>
+<div id="shell" hidden><header><div class="bar"><div class="brand"><img src="/static/logo.svg" alt="">Слой</div><nav></nav><div id="account"></div><button id="exit">Выйти</button></div></header>
+<main></main></div>
+<dialog><form id="editor"></form></dialog><div role="alert" hidden id="toast"></div>
+<noscript>Включите JavaScript в браузере.</noscript>
+</body></html>

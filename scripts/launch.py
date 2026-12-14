@@ -1,6 +1,10 @@
 """Открытие браузера после готовности сервера."""
 
-import threading, time, webbrowser, urllib.request
+import threading
+import time
+import urllib.request
+import webbrowser
+
 import uvicorn
 
 

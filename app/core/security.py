@@ -1,10 +1,12 @@
 """Хеширование паролей и шифрование файлов."""
 
-from cryptography.fernet import Fernet
+import os
+
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
+from cryptography.fernet import Fernet
+
 from app.config import ROOT
-import os
 
 hasher = PasswordHasher()
 

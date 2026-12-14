@@ -1,18 +1,20 @@
 """Каталог, жизненный цикл и восстановление."""
 
-from typing import Literal, Annotated
 import base64
 from hashlib import sha256
+from typing import Annotated, Literal
+
 from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi.concurrency import run_in_threadpool
-from sqlalchemy import select, delete, func
+from sqlalchemy import delete, func, select
+
 from app.api.deps import DB, Actor, Admin, settings
-from app.models import Asset, History, User
-from app.schemas import Schema, Label
-from app.services.audit_service import record
-from app.services.inventory import scan, metrics, decode, encode, LIMIT
-from app.services.backups import copies, backup, unpack
 from app.core.security import cipher
+from app.models import Asset, History, User
+from app.schemas import Label, Schema
+from app.services.audit_service import record
+from app.services.backups import backup, copies, unpack
+from app.services.inventory import LIMIT, decode, encode, metrics, scan
 
 router = APIRouter(tags=["Инвентаризация и резервирование"])
 

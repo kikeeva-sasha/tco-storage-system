@@ -1,24 +1,26 @@
 """Работа с моделями, тарифами и результатами."""
 
 from hashlib import sha256
+
 from fastapi import APIRouter, HTTPException, Response
-from sqlalchemy import select, delete
-from app.models import Scenario, Option, Result
+from sqlalchemy import delete, select
+
 from app.api.deps import DB, Actor
+from app.core.cache import cache
+from app.models import Option, Result, Scenario
 from app.schemas import (
-    ScenarioIn,
-    ScenarioOut,
+    Advice,
+    Calculation,
     Details,
     OptionIn,
     OptionOut,
-    Calculation,
-    ResultOut,
     Report,
-    Advice,
+    ResultOut,
+    ScenarioIn,
+    ScenarioOut,
 )
-from app.services.tco_calculator import calculate, recommend
 from app.services.audit_service import record
-from app.core.cache import cache
+from app.services.tco_calculator import calculate, recommend
 
 router = APIRouter(prefix="/scenarios", tags=["Сравнение хранилищ"])
 
@@ -183,9 +185,10 @@ async def results(id: int, db: DB, actor: Actor) -> Report:
                     **{
                         k: getattr(row, k)
                         for k in ResultOut.model_fields
-                        if k != "storage_type"
+                        if k not in ("storage_type", "total_cost")
                     },
                     storage_type=o.storage_type,
+                    total_cost=row.monthly_costs[-1]["cumulative"],
                 )
             )
     if not rows:

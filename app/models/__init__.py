@@ -1,20 +1,23 @@
 """Реляционная модель системы хранения и сравнения."""
 
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Annotated
+
 from sqlalchemy import (
-    BigInteger,
-    Integer,
-    String,
-    Numeric,
-    ForeignKey,
     JSON,
+    BigInteger,
     CheckConstraint,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
     UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped as M, mapped_column as col
+from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import Mapped as M
+from sqlalchemy.orm import mapped_column as col
 
 
 def now() -> datetime:
