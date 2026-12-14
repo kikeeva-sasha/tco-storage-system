@@ -12,6 +12,7 @@ from app.api.deps import DB, Actor, Admin, settings
 from app.core.security import cipher
 from app.models import Asset, History, User
 from app.schemas import Label, Schema
+from app.schemas.catalog import Catalog, CopyInfo, Imported, Metrics, Verified
 from app.services.audit_service import record
 from app.services.backups import backup, copies, unpack
 from app.services.inventory import LIMIT, decode, encode, metrics, scan
@@ -61,7 +62,7 @@ async def snapshot(db: DB, actor: Actor, uid: int, save: bool = True) -> dict:
     return dict(items=items, stats=stats)
 
 
-@router.get("/inventory")
+@router.get("/inventory", response_model=Catalog)
 async def catalog(db: DB, actor: Actor, uid: UID) -> dict:
     """Вернуть метаданные, показатели и их историю."""
     result = await snapshot(db, actor, uid, False)
@@ -80,7 +81,7 @@ async def catalog(db: DB, actor: Actor, uid: UID) -> dict:
     )
 
 
-@router.post("/inventory/scan")
+@router.post("/inventory/scan", response_model=Imported)
 async def import_files(db: DB, actor: Actor, uid: UID) -> dict:
     """Импортировать новые файлы и изменённые версии без удаления исходников."""
     incoming = await run_in_threadpool(scan, uid)
@@ -112,7 +113,7 @@ async def find(db: DB, uid: int, id: int) -> Asset:
     return row
 
 
-@router.put("/inventory/{id}")
+@router.put("/inventory/{id}", response_model=Metrics)
 async def edit(id: int, data: Metadata, db: DB, actor: Actor, uid: UID) -> dict:
     """Изменить описание или переместить в логический архив."""
     row = await find(db, uid, id)
@@ -156,7 +157,7 @@ async def listing(actor: Admin, uid: UID) -> list[str]:
     return copies(uid)
 
 
-@router.post("/backups")
+@router.post("/backups", response_model=CopyInfo)
 async def make(kind: Literal["full", "delta"], db: DB, actor: Admin, uid: UID) -> dict:
     """Создать и прочитать резервную копию для проверки."""
     result = await run_in_threadpool(backup, uid, await assets(db, uid), kind)
@@ -164,7 +165,7 @@ async def make(kind: Literal["full", "delta"], db: DB, actor: Admin, uid: UID) -
     return result
 
 
-@router.post("/backups/{name}/{operation}")
+@router.post("/backups/{name}/{operation}", response_model=Verified)
 async def recover(
     name: Label,
     operation: Literal["verify", "restore"],

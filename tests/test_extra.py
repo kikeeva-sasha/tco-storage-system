@@ -36,7 +36,7 @@ def test_assets(client, route):
 
 def test_policy(login):
     c = login("admin")
-    assert c.put("/settings", json={"retention": {"Документы": 1}}).status_code == 200
+    assert c.put("/settings", json={"retention": {"Документы": 365}}).status_code == 200
     assert c.get("/inventory?uid=2").json()["uid"] == 2
     assert c.get("/inventory?uid=1000").status_code == 404
     assert c.get("/inventory/9999/download").status_code == 404
@@ -76,3 +76,18 @@ def test_files(login):
     assert (
         c.get("/scenarios/3/results").json()["recommendation"]["savings"] == "158520.82"
     )
+
+
+def test_automatic_archive(login):
+    c = login("admin")
+    old = c.get("/settings").json()
+    try:
+        assert (
+            c.put("/settings", json={"retention": {"Документы": 5}}).status_code == 200
+        )
+        files = c.get("/inventory?uid=2").json()["items"]
+        assert any(f["archived"] and f["expired"] for f in files)
+        assert any(not f["archived"] for f in files)
+        assert any(e["action"] == "Автоархив" for e in c.get("/audit-log").json())
+    finally:
+        c.put("/settings", json=old)

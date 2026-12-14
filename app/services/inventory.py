@@ -95,6 +95,7 @@ def metrics(rows: list[Asset], rules: Settings) -> tuple[list, dict]:
     by = {k: Counter() for k in ("category", "type", "department")}
     for row in rows:
         m = decode(row)
+        raw = cipher.decrypt(row.payload)
         age = (now() - datetime.fromisoformat(m["created"])).days
         idle = (now() - datetime.fromisoformat(m["accessed"])).days
         m.update(
@@ -107,12 +108,12 @@ def metrics(rows: list[Asset], rules: Settings) -> tuple[list, dict]:
                 m.get(k)
                 for k in ("owner", "category", "department", "name", "type", "sha256")
             ),
-            invalid=sha256(cipher.decrypt(row.payload)).hexdigest() != m["sha256"],
+            invalid=sha256(raw).hexdigest() != m["sha256"],
             anomaly=age < 0
             or idle < 0
             or m["modified"] > now().isoformat()
             or m["size"] == 0
-            or not m["name"].strip(),
+            or m["size"] != len(raw),
         )
         items.append(m)
     for m in sorted(items, key=lambda x: (x["modified"], x["id"]), reverse=True):

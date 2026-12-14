@@ -54,10 +54,19 @@ async def index() -> FileResponse:
 async def invalid(request: Request, error: RequestValidationError) -> JSONResponse:
     """Не возвращать исходное содержимое формы с паролем."""
     item = error.errors()[0]
+    names = {
+        "username": "«Логин» (3–100 букв, цифр, точка, дефис или подчёркивание)",
+        "password": "«Пароль» (8–128 символов)",
+        "name": "«Название» (1–200 символов)",
+        "growth_rate": "«Рост» (0–100 %)",
+        "data_volume_gb": "«Объём» (до 9 знаков после запятой)",
+        "storage_period_months": "«Срок» (от 1 до 600 месяцев)",
+    }
+    field = str(item["loc"][-1])
     msg = (
         item["msg"].removeprefix("Value error, ")
         if item["type"] == "value_error"
-        else "Проверьте значение и допустимый диапазон поля " + str(item["loc"][-1])
+        else "Проверьте значение и допустимый диапазон поля " + names.get(field, field)
     )
     return JSONResponse({"detail": msg}, 422)
 

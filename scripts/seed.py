@@ -3,16 +3,19 @@
 import asyncio
 import os
 import time
+from pathlib import Path
 
 from sqlalchemy import select
 
-from app.api.routes.inventory import import_files
+from app.api.routes.inventory import assets, import_files, snapshot
 from app.api.routes.scenarios import add_option, create, run
 from app.config import ROOT
 from app.database import Session, engine
 from app.models import Setting, User
 from app.schemas import Account, OptionIn, ScenarioIn, Settings
+from app.services.audit_service import record
 from app.services.auth_service import create_user
+from app.services.inventory import decode, encode
 
 
 async def seed() -> None:
@@ -73,6 +76,14 @@ async def seed() -> None:
                     moment = time.time() - days * 86400
                     os.utime(path, (moment, moment))
             await import_files(db, actor, actor.id)
+            # У учебных файлов моделируем даты независимо от времени распаковки.
+            for asset in await assets(db, actor.id):
+                meta = decode(asset)
+                if Path(meta["name"]).parent == Path("Учебные данные"):
+                    meta["created"] = meta["accessed"] = meta["modified"]
+                    asset.metadata_cipher = encode(meta)
+            record(db, actor, "Учебные даты", "Каталог", actor.id)
+            await snapshot(db, actor, actor.id)
         db.add(Setting(key="seed-v1", value={"done": True}))
 
 

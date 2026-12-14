@@ -43,7 +43,10 @@ class Base(DeclarativeBase):
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = (CheckConstraint("role in ('admin','analyst','user')"),)
+    __table_args__ = (
+        CheckConstraint("role in ('admin','analyst','user')"),
+        {"sqlite_autoincrement": True},
+    )
     id: M[ID]
     username: M[str] = col(String(100), unique=True)
     password_hash: M[str] = col(String(255))
