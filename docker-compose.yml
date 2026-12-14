@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: storage
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tco_demo_only}
+      POSTGRES_DB: tco
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storage -d tco"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://storage:${POSTGRES_PASSWORD:-tco_demo_only}@db/tco
+      REDIS_URL: redis://redis:6379/0
+      DEMO: ${DEMO:-1}
+      DATA_KEY: ${DATA_KEY:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    volumes:
+      - files:/srv/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+volumes:
+  pg:
+  files:
